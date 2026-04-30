@@ -1,0 +1,49 @@
+@reference "../../index.css";
+
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .techGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .techGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.techCard {
+  @apply flex flex-col items-center justify-center p-6 rounded-2xl border border-white/5 aspect-square bg-zinc-900/50 backdrop-blur-md;
+  transition: all 0.3s ease;
+}
+
+.techCard:hover {
+  @apply border-primary/30 bg-zinc-900/80;
+  transform: translateY(-5px);
+}
+
+.iconWrapper {
+  @apply mb-4 w-12 h-12 flex items-center justify-center;
+}
+
+.icon {
+  @apply w-full h-full object-contain transition-all duration-300;
+}
+
+.techCard:hover .icon {
+  @apply scale-110;
+}
+
+.techName {
+  @apply text-[10px] font-bold uppercase tracking-widest text-zinc-500 transition-colors;
+}
+
+.techCard:hover .techName {
+  @apply text-white;
+}
